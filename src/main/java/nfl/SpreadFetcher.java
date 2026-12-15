@@ -154,7 +154,7 @@ class SpreadFetcher {
 
         List<Spread> spreads = new ArrayList<>();
         for (Element game : games.children()) {
-            Elements children = game.children().get(0).children().get(0).children().get(0).children();
+            Elements children = game.children().get(0).children().get(0).children().get(0).children().get(0).children();
             String dateText = date.text() + " 2026 " + children.get(0).text();
             System.out.println("dateText: " + dateText);
             LocalDateTime ldt = LocalDateTime.parse(dateText, dateTimeFormatter);
