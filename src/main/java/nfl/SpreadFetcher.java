@@ -98,6 +98,11 @@ class SpreadFetcher {
             throw new RuntimeException("Could not find header");
         }
 
+        System.out.println("Section check1 " + relevantWeek.children().size());
+        System.out.println("Section check2 " + relevantWeek.children().get(0).children().size());
+        System.out.println("Section check3 " + relevantWeek.children().get(1).children().size());
+        System.out.println("Section check4 " + relevantWeek.children().get(1).children().get(0).children().size());
+
         Elements detailSections = relevantWeek.children().get(1).children().get(0).children();
         System.out.println("Sections " + detailSections.size());
         if (detailSections.size() % 2 == 1) {
@@ -147,14 +152,22 @@ class SpreadFetcher {
     private List<Spread> getSpreadsByDay(Element date, Element games) {
         try {
             testDateFormatter.parse(date.text());
+            System.out.println(" date " + testDateFormatter.parse(date.text()));
         } catch (Exception ex) {
             System.out.println("Failed to parse date " + date.text());
             throw new RuntimeException(ex);
         }
 
         List<Spread> spreads = new ArrayList<>();
+        System.out.println("Number of games " + games.children().size());
         for (Element game : games.children()) {
-            Elements children = game.children().get(0).children().get(0).children().get(0).children().get(0).children();
+            System.out.println("Text1 " + game.text());
+            System.out.println("Checking1 " + game.children().get(1).children().size());
+            System.out.println("Text2 " + game.children().get(1).text());
+            System.out.println("Checking2 " + game.children().get(1).children().get(0).children().size());
+            System.out.println("Checking3 " + game.children().get(1).children().get(0).children().get(0).children().size());
+            System.out.println("Checking4 " + game.children().get(1).children().get(0).children().get(0).children().get(0).children().size());
+            Elements children = game.children().get(1).children().get(0).children().get(0).children().get(0).children();
             String dateText = date.text() + " 2026 " + children.get(0).text();
             System.out.println("dateText: " + dateText);
             LocalDateTime ldt = LocalDateTime.parse(dateText, dateTimeFormatter);
