@@ -77,16 +77,16 @@ public class PdfMaker {
         contentStream.endText();
 
         // Uncomment for default image
-        PDImageXObject image = PDImageXObject.createFromFile("src/main/resources/football.jpg", document);
+        //PDImageXObject image = PDImageXObject.createFromFile("src/main/resources/football.jpg", document);
         // Uncomment for snowman
-        // PDImageXObject image = PDImageXObject.createFromFile("src/main/resources/christmas.PNG", document);
+        PDImageXObject image = PDImageXObject.createFromFile("src/main/resources/christmas.PNG", document);
         int initialWidth = image.getWidth();
         int initialHeight = image.getHeight();
         // Uncomment for snowman
-        // contentStream.drawImage(image, pageWidth - 110, textY - 30, (float) (initialWidth*0.35), (float) (initialHeight*0.35));
+        contentStream.drawImage(image, pageWidth - 110, textY - 30, (float) (initialWidth*0.35), (float) (initialHeight*0.35));
 
         // Uncomment for default image
-        contentStream.drawImage(image, pageWidth - 140, textY - 45, (float) (initialWidth*0.15), (float) (initialHeight*0.15));
+        //contentStream.drawImage(image, pageWidth - 140, textY - 45, (float) (initialWidth*0.15), (float) (initialHeight*0.15));
 
         float tableY = textY - 30F;
         float tableX = 50F;
