@@ -17,12 +17,12 @@ public class App
         PdfMaker pdfMaker = new PdfMaker();
         SpreadFetcher spreadFetcher = new SpreadFetcher();
         CsvConverter converter = new CsvConverter();
-        String fetchHeader = "NFL Odds - Week 16";
-        String filename = "NFL Week 16 Spreads.pdf";
-        String title = "NFL Week 16 Spreads";
+        String fetchHeader = "NFL Odds - Week 17";
+        String filename = "NFL Week 17 Spreads.pdf";
+        String title = "NFL Week 17 Spreads";
         boolean shouldRefetchSpreads = true;
         boolean shouldIncludeByeWeeks = true; // Set to true starting Week 5
-        int horizontal_line_position = 6;
+        int horizontal_line_position = 3;
         WeeklyData data = null;
         WeeklyData readData;
         try {
