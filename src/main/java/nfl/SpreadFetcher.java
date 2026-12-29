@@ -168,7 +168,7 @@ class SpreadFetcher {
             System.out.println("Checking3 " + game.children().get(1).children().get(0).children().get(0).children().size());
             System.out.println("Checking4 " + game.children().get(1).children().get(0).children().get(0).children().get(0).children().size());
             Elements children = game.children().get(1).children().get(0).children().get(0).children().get(0).children();
-            String dateText = date.text() + " 2026 " + children.get(0).text();
+            String dateText = date.text() + " 2027 " + children.get(0).text();
             System.out.println("dateText: " + dateText);
             LocalDateTime ldt = LocalDateTime.parse(dateText, dateTimeFormatter);
             Date dateTime = Date.from(ldt.atZone(ZoneId.of("Europe/Berlin")).toInstant());
